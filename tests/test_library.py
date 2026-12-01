@@ -128,7 +128,7 @@ def test_broken_files_are_skipped_with_a_warning(tmp_path, caplog):
 def test_builtin_library():
     assert list(load_library(BUILTIN)) == [
         "3D render", "Cartoon & Anime", "Cinematic", "Color tone", "Composition", "Drawing & Painting", "Era",
-        "Lens & focus", "Lighting", "Location", "Medium", "Mood", "Photo", "Season", "Shot size", "Time of day",
+        "Face (female)", "Face (male)", "Lens & focus", "Lighting", "Location", "Medium", "Mood", "Photo", "Season", "Shot size", "Time of day",
         "View angle", "Weather",
     ]
     for file in os.listdir(BUILTIN):
