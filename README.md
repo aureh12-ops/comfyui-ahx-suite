@@ -20,7 +20,7 @@ A suite of ComfyUI custom nodes. They all live in the **ahx** menu category.
 
 **Choices inside a style**: `{a|b|c}` picks one option at each run, so `in a {misty pine forest|sunlit birch forest}` gives a different forest each time.
 
-**Built-in types** (about 1,550 styles): Medium (photo, CGI, hand drawing, painting, cartoon…), and its detailed looks: Photo, Cinematic, 3D render, Cartoon & Anime, Drawing & Painting. Then Lighting, View angle, Shot size, Lens & focus, Composition, Location, Time of day, Season, Era (from the first photographs to today), Weather, Color tone and Mood. For the person in the image: Face (male) and Face (female), with face shape, eyes, nose, mouth, skin, age, expression, and beards or makeup. Unusual mixes are allowed: try a photo medium with a watercolor look, or an era with a futuristic city.
+**Built-in types** (about 1,550 styles): Medium (photo, CGI, hand drawing, painting, cartoon…), and its detailed looks: Photo, Cinematic, 3D render, Cartoon & Anime, Drawing & Painting. Then Lighting, View angle, Shot size, Lens & focus, Composition, Location, Time of day, Season, Era (from the first photographs to today), Weather, Color tone and Mood. For the person in the image: Face (male) and Face (female), with face shape, eyes, nose, mouth, skin, age, expression, and beards or makeup. Their texts name the person ("the woman's face is oval…", "the man has a full beard…"), so each trait lands on the right one when a man and a woman share the image. Unusual mixes are allowed: try a photo medium with a watercolor look, or an era with a futuristic city.
 
 #### Your style library
 
