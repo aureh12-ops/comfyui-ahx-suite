@@ -49,14 +49,12 @@ def test_new_style_files_show_up_without_restart(user_dir):
 
 def test_execute(user_dir):
     rows = [{"type": "Lighting", "style": "Golden hour"}, {"type": PROMPT}, {"type": "View angle", "style": "Low angle"}]
+    library = load_library(node.BUILTIN_STYLES)
+    light, angle = library["Lighting"]["Golden hour"], library["View angle"]["Low angle"]
     out = node.PromptStyle.execute("a cat", 0, rows)
-    assert out.args == (
-        "golden hour sunlight, warm low sun, long soft shadows, a cat, low-angle shot from below, looking up, towering perspective",
-        "Lighting / Golden hour, View angle / Low angle",
-    )
+    assert out.args == (f"{light}, a cat, {angle}", "Lighting / Golden hour, View angle / Low angle")
     # The node shows the style texts, one per line.
-    assert out.kwargs["ui"].args == (
-        "golden hour sunlight, warm low sun, long soft shadows\nlow-angle shot from below, looking up, towering perspective",)
+    assert out.kwargs["ui"].args == (f"{light}\n{angle}",)
 
 
 def test_pack_registers_the_node(user_dir, monkeypatch):
