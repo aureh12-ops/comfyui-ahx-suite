@@ -12,7 +12,7 @@ A suite of ComfyUI custom nodes. They all live in the **ahx** menu category.
 - **seed**: picks the `(random)` styles and the `{a|b}` choices inside the styles. It is set to `randomize`, so each run gives a new mix; set it to `fixed` to keep a result you like.
 - **The style stack**: one row per style, joined top to bottom.
   - **+ Add style** adds a row. Each row has a **type** (Lighting, Era…) and a **style** from that type, and shows the style text under it as you pick it.
-  - The switch at the start of a row turns it off without losing it: the row stays in the stack, dimmed, and its text is left out of the prompt until you switch it back on.
+  - The switch next to a row's **×** turns it off without losing it: the row stays in the stack, dimmed, and its text is left out of the prompt until you switch it back on.
   - The style list also offers `(random)`, a random style of that type at each seed, and `(cycle)`, every style of that type in turn, one per run. The row shows which one the next run uses. Each row is random or cycles on its own.
   - **your prompt** is a row too: move it with ▲ ▼ like the others to put styles before or after it, or set its list to **always at top** or **always at bottom** to keep it there while you add and move styles. **×** removes a row.
   - Blocks are joined with a comma, or a space when the first one already ends with punctuation.
