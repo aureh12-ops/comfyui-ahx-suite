@@ -120,6 +120,20 @@ try {
   await rows.nth(2).locator("button[title='Move up']").click();
   assert.deepEqual((await value()).map((r) => r.style ?? r.type), ["Neon", "(cycle)", "(prompt)"]);
 
+  // Pinned at the bottom, your prompt stays last: new styles go above it, and nothing moves past it.
+  const pin = page.locator(".ahx-stack-prompt select");
+  assert.deepEqual(await pin.locator("option").allTextContents(), ["free position", "always at top", "always at bottom"]);
+  await pin.selectOption("bottom");
+  assert.deepEqual((await value()).map((r) => r.type), ["Lighting", "Lighting", "(prompt)"]);
+  await page.getByText("+ Add style").click();
+  assert.deepEqual((await value()).map((r) => r.type), ["Lighting", "Lighting", "Location", "(prompt)"]);
+  assert.deepEqual((await value())[3], { type: "(prompt)", pin: "bottom" });
+  assert.equal(await rows.nth(2).locator("button[title='Move down']").isDisabled(), true);
+  assert.equal(await rows.nth(3).locator("button[title='Move up']").isDisabled(), true);
+  await page.locator(".ahx-stack-prompt select").selectOption("");
+  await rows.nth(2).locator("button[title=Remove]").click();
+  await page.evaluate(() => window.widget.value = [{ type: "Lighting", style: "Neon" }, { type: "Lighting", style: "(cycle)" }, { type: "(prompt)" }]);
+
   // × removes the row.
   await rows.nth(0).locator("button[title=Remove]").click();
   assert.deepEqual(await value(), [{ type: "Lighting", style: "(cycle)" }, { type: "(prompt)" }]);

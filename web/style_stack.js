@@ -1,5 +1,6 @@
 // Rows of the Prompt Style stack, without the DOM. prompt_style/library.py reads the same row values.
-// A row is {type: "(prompt)"} or {type, style, index?}; style is a style name, "(random)" or "(cycle)".
+// A row is {type: "(prompt)", pin?} or {type, style, index?}; style is a style name, "(random)" or "(cycle)".
+// pin ("top" or "bottom") keeps your prompt first or last; only the JS uses it, the server reads the row order.
 
 export const PROMPT = "(prompt)";
 export const RANDOM = "(random)";
@@ -24,13 +25,21 @@ export function changeType(library, row, type) {
   return { type, style: row.style === RANDOM || row.style === CYCLE ? row.style : firstStyle(library, type) };
 }
 
-/** The rows with row i moved up (-1) or down (+1). */
+/** The rows with row i moved up (-1) or down (+1); the same rows when it can't move. */
 export function moveRow(rows, i, delta) {
   const j = i + delta;
-  if (j < 0 || j >= rows.length) return rows;
+  if (j < 0 || j >= rows.length || rows[i].pin || rows[j].pin) return rows;
   const moved = [...rows];
   [moved[i], moved[j]] = [moved[j], moved[i]];
   return moved;
+}
+
+/** The rows with a pinned prompt back at the top or bottom, the others in their order. */
+export function placePrompt(rows) {
+  const prompt = rows.find((r) => r.type === PROMPT);
+  if (!prompt?.pin) return rows;
+  const others = rows.filter((r) => r !== prompt);
+  return prompt.pin === "top" ? [prompt, ...others] : [...others, prompt];
 }
 
 /** True when the row's type or style is no longer in the library: running would fail. */

@@ -1,7 +1,7 @@
 // node --test "tests/web/*.test.mjs"
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { CYCLE, PROMPT, RANDOM, changeType, hint, isMissing, moveRow, newRow, stepCycles, toLibrary } from "../../web/style_stack.js";
+import { CYCLE, PROMPT, RANDOM, changeType, hint, isMissing, moveRow, newRow, placePrompt, stepCycles, toLibrary } from "../../web/style_stack.js";
 
 // Number-like names would come first in a plain JS object; pairs keep the file order.
 const library = toLibrary({
@@ -32,6 +32,19 @@ test("moveRow swaps neighbours and stops at the ends", () => {
   assert.equal(moveRow(rows, 0, -1), rows);
   assert.equal(moveRow(rows, 2, 1), rows);
   assert.deepEqual(rows, ["a", "b", "c"]);
+});
+
+test("a pinned prompt goes back to the top or bottom and nothing moves past it", () => {
+  const a = { type: "Era", style: "1900" }, b = { type: "Lighting", style: "Soft" };
+  assert.deepEqual(placePrompt([a, { type: PROMPT, pin: "top" }, b]), [{ type: PROMPT, pin: "top" }, a, b]);
+  assert.deepEqual(placePrompt([a, { type: PROMPT, pin: "bottom" }, b]), [a, b, { type: PROMPT, pin: "bottom" }]);
+  const free = [a, { type: PROMPT }, b];
+  assert.equal(placePrompt(free), free);
+
+  const pinned = [{ type: PROMPT, pin: "top" }, a, b];
+  assert.equal(moveRow(pinned, 0, 1), pinned); // the prompt itself
+  assert.equal(moveRow(pinned, 1, -1), pinned); // a row past it
+  assert.deepEqual(moveRow(pinned, 1, 1), [{ type: PROMPT, pin: "top" }, b, a]);
 });
 
 test("hint shows what the row adds", () => {
