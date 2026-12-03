@@ -63,6 +63,12 @@ test("isMissing flags rows whose type or style left the library", () => {
   assert.equal(isMissing(library, { type: "Camera angle", style: "Low angle" }), true);
   assert.equal(isMissing(library, { type: "Camera angle", style: RANDOM }), true);
   assert.equal(isMissing(library, { type: "Era", style: "Gone" }), true);
+  // Switched off, it is skipped at run time, so nothing would fail.
+  assert.equal(isMissing(library, { type: "Camera angle", style: "Low angle", off: true }), false);
+});
+
+test("rows switched off don't cycle", () => {
+  assert.deepEqual(stepCycles([{ type: "Era", style: CYCLE, index: 2, off: true }]), [{ type: "Era", style: CYCLE, index: 2, off: true }]);
 });
 
 test("stepCycles moves only the cycle rows on", () => {

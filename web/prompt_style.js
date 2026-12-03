@@ -17,7 +17,7 @@ const CSS = `
 .ahx-stack { display: flex; flex-direction: column; gap: ${GAP}px; height: 100%; box-sizing: border-box;
   font: 12px sans-serif; color: var(--input-text, #ddd); }
 .ahx-stack-rows { display: flex; flex-direction: column; gap: ${GAP}px; }
-.ahx-stack-row { display: grid; grid-template-columns: 20px 20px minmax(0, 1fr) minmax(0, 1.3fr) 20px;
+.ahx-stack-row { display: grid; grid-template-columns: 20px 20px 26px minmax(0, 1fr) minmax(0, 1.3fr) 20px;
   grid-template-rows: ${LINE}px ${HINT}px; gap: ${GAP}px 3px; }
 .ahx-stack-row.ahx-stack-prompt { grid-template-rows: ${LINE}px; }
 .ahx-stack button, .ahx-stack select { box-sizing: border-box; height: ${LINE}px; min-width: 0; margin: 0; padding: 0 4px;
@@ -26,11 +26,18 @@ const CSS = `
 .ahx-stack button { padding: 0; cursor: pointer; font-size: 10px; }
 .ahx-stack button.ahx-stack-add { font-size: 12px; }
 .ahx-stack button:disabled { opacity: 0.3; cursor: default; }
-.ahx-stack-hint { grid-column: 3 / 6; font-size: 11px; line-height: 14px; color: var(--descrip-text, #999);
+.ahx-stack-hint { grid-column: 4 / 7; font-size: 11px; line-height: 14px; color: var(--descrip-text, #999);
   overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .ahx-stack-hint.ahx-stack-missing { color: var(--error-text, #ff6b6b); }
-.ahx-stack-prompt select { grid-column: 4 / 6; }
-.ahx-stack-label { box-sizing: border-box; line-height: ${LINE - 2}px; text-align: center;
+.ahx-stack-off select, .ahx-stack-off .ahx-stack-hint { opacity: 0.4; }
+.ahx-stack-toggle { appearance: none; box-sizing: border-box; width: 26px; height: 14px; margin: auto 0; position: relative;
+  border-radius: 7px; background: var(--border-color, #555); cursor: pointer; }
+.ahx-stack-toggle::after { content: ""; position: absolute; top: 2px; left: 2px; width: 10px; height: 10px;
+  border-radius: 50%; background: var(--input-text, #ddd); transition: left 0.1s; }
+.ahx-stack-toggle:checked { background: var(--p-primary-color, #3b82f6); }
+.ahx-stack-toggle:checked::after { left: 14px; background: #fff; }
+.ahx-stack-prompt select { grid-column: 5 / 7; }
+.ahx-stack-label { grid-column: 3 / 5; box-sizing: border-box; line-height: ${LINE - 2}px; text-align: center;
   color: var(--descrip-text, #999); border: 1px dashed var(--border-color, #555); border-radius: 4px; }
 .ahx-stack-last { flex: 1; min-height: 0; overflow: auto; white-space: pre-wrap; padding: 4px 6px; box-sizing: border-box;
   background: var(--comfy-input-bg, #222); border: 1px solid var(--border-color, #555); border-radius: 4px; }
@@ -78,9 +85,15 @@ function addStyleStack(node, name, spec) {
           select(Object.keys(PINS), row.pin ?? "", (pin) => set(pin ? { type: PROMPT, pin } : { type: PROMPT }), (v) => PINS[v]));
       }
       const text = hint(library, row);
-      return el("div", { className: "ahx-stack-row" }, ...moves,
-        select(types, row.type, (type) => set(changeType(library, row, type))),
-        select([RANDOM, CYCLE, ...(library[row.type]?.keys() ?? [])], row.style, (style) => set({ type: row.type, style })),
+      // A new type or style keeps the row switched off if it was.
+      const keepOff = (changed) => set(row.off ? { ...changed, off: true } : changed);
+      const { off: _off, ...on } = row;
+      return el("div", { className: `ahx-stack-row${row.off ? " ahx-stack-off" : ""}` }, ...moves,
+        el("input", { type: "checkbox", className: "ahx-stack-toggle", checked: !row.off,
+          title: "On: added to the prompt. Off: kept here but skipped.",
+          onchange: (e) => set(e.target.checked ? on : { ...row, off: true }) }),
+        select(types, row.type, (type) => keepOff(changeType(library, row, type))),
+        select([RANDOM, CYCLE, ...(library[row.type]?.keys() ?? [])], row.style, (style) => keepOff({ type: row.type, style })),
         button("×", "Remove", () => update(rows.filter((_, j) => j !== i), true)),
         el("div", { className: `ahx-stack-hint${isMissing(library, row) ? " ahx-stack-missing" : ""}`, textContent: text, title: text }));
     }));

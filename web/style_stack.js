@@ -1,5 +1,6 @@
 // Rows of the Prompt Style stack, without the DOM. prompt_style/library.py reads the same row values.
-// A row is {type: "(prompt)", pin?} or {type, style, index?}; style is a style name, "(random)" or "(cycle)".
+// A row is {type: "(prompt)", pin?} or {type, style, index?, off?}; style is a style name, "(random)" or "(cycle)".
+// off: true keeps the row but leaves it out of the prompt.
 // pin ("top" or "bottom") keeps your prompt first or last; only the JS uses it, the server reads the row order.
 
 export const PROMPT = "(prompt)";
@@ -44,6 +45,7 @@ export function placePrompt(rows) {
 
 /** True when the row's type or style is no longer in the library: running would fail. */
 export function isMissing(library, row) {
+  if (row.off) return false;
   const styles = library[row.type];
   return !styles || (row.style !== RANDOM && row.style !== CYCLE && !styles.has(row.style));
 }
@@ -61,7 +63,7 @@ export function hint(library, row) {
   return styles.get(row.style) ?? `"${row.style}" is not in ${row.type}.`;
 }
 
-/** Each (cycle) row moves on to its next style; called once a run is queued. */
+/** Each (cycle) row that is on moves to its next style; called once a run is queued. */
 export function stepCycles(rows) {
-  return rows.map((r) => (r.style === CYCLE ? { ...r, index: (r.index ?? 0) + 1 } : r));
+  return rows.map((r) => (r.style === CYCLE && !r.off ? { ...r, index: (r.index ?? 0) + 1 } : r));
 }

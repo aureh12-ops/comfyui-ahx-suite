@@ -102,6 +102,19 @@ try {
   await styleList.selectOption("Neon");
   assert.deepEqual((await hints())[0], "neon {pink|blue} glow");
 
+  // The switch keeps a row but leaves it out; changing its style while off keeps it off.
+  const toggle = rows.nth(1).locator(".ahx-stack-toggle");
+  assert.equal(await toggle.isChecked(), true);
+  await toggle.click();
+  assert.deepEqual((await value())[1], { type: "Lighting", style: "Neon", off: true });
+  assert.equal(await rows.nth(1).getAttribute("class"), "ahx-stack-row ahx-stack-off");
+  await rows.nth(1).locator("select").nth(1).selectOption("Soft");
+  assert.deepEqual((await value())[1], { type: "Lighting", style: "Soft", off: true });
+  await rows.nth(1).locator(".ahx-stack-toggle").click();
+  await rows.nth(1).locator("select").nth(1).selectOption("Neon");
+  assert.deepEqual((await value())[1], { type: "Lighting", style: "Neon" });
+  assert.equal(await page.locator(".ahx-stack-prompt .ahx-stack-toggle").count(), 0);
+
   // A cycle row shows the style of the next run and steps once the run is queued.
   await rows.nth(2).locator("select").nth(1).selectOption("(cycle)");
   assert.equal((await hints())[1], "Next run: 1/3 Forest: in a forest");
@@ -161,7 +174,7 @@ try {
   if (process.argv[2]) {
     await page.evaluate(() => {
       window.widget.value = [
-        { type: "Lighting", style: "Neon" }, { type: "(prompt)" }, { type: "Era", style: "(random)" }, { type: "Lighting", style: "(cycle)" }];
+        { type: "Lighting", style: "Neon" }, { type: "(prompt)" }, { type: "Era", style: "(random)", off: true }, { type: "Lighting", style: "(cycle)" }];
       window.node.onExecuted({ text: ["neon pink glow\n1920s photo\nsoft"] });
     });
     await page.locator("#host").screenshot({ path: process.argv[2] });

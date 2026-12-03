@@ -68,6 +68,8 @@ def apply_styles(library, prompt, rows, seed):
     rng = random.Random(seed)
     styled, labels, texts = "", [], []
     for row in rows:
+        if row.get("off"):
+            continue
         if row["type"] == PROMPT:
             styled = join(styled, prompt)
             continue

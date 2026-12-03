@@ -27,6 +27,13 @@ def test_rows_are_joined_top_to_bottom_around_the_prompt():
         "a cat, ink drawing, film photo")
 
 
+def test_rows_switched_off_are_skipped():
+    rows = [row("Look", "Film") | {"off": True}, YOUR_PROMPT, row("Place", "Beach")]
+    assert apply_styles(LIBRARY, "a cat", rows, 0) == ("a cat, on a beach", ["Place / Beach"], ["on a beach"])
+    # Even a row whose style left the library: it is off, so nothing fails.
+    assert apply_styles(LIBRARY, "a cat", [row("Gone", "x") | {"off": True}], 0)[0] == "a cat"
+
+
 def test_without_a_prompt_row_the_prompt_comes_first():
     assert apply_styles(LIBRARY, "a cat", [row("Look", "Film")], 0)[0] == "a cat, film photo"
 
