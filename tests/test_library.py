@@ -136,7 +136,7 @@ def test_builtin_library():
     assert list(load_library(BUILTIN)) == [
         "3D render", "Cartoon & Anime", "Cinematic", "Color tone", "Composition", "Drawing & Painting", "Era",
         "Face (female)", "Face (male)", "Lens & focus", "Lighting", "Location", "Medium", "Mood", "Photo", "Season", "Shot size", "Time of day",
-        "View angle", "Weather",
+        "View angle", "View direction", "Weather",
     ]
     for file in os.listdir(BUILTIN):
         with open(os.path.join(BUILTIN, file), encoding="utf-8") as f:

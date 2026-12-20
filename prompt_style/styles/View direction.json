@@ -1,0 +1,13 @@
+[
+  {"name": "Front view", "text": "front view, subject facing the camera head-on, symmetrical, both sides equally visible"},
+  {"name": "Three-quarter front view", "text": "three-quarter front view, subject turned about 45 degrees from the camera, front and one side visible"},
+  {"name": "Three-quarter front left", "text": "three-quarter front view, subject turned about 45 degrees toward the left of the frame"},
+  {"name": "Three-quarter front right", "text": "three-quarter front view, subject turned about 45 degrees toward the right of the frame"},
+  {"name": "Side view", "text": "side view, full profile, subject turned 90 degrees to the camera, only one side visible"},
+  {"name": "Left side view", "text": "side view, full profile facing the left of the frame"},
+  {"name": "Right side view", "text": "side view, full profile facing the right of the frame"},
+  {"name": "Three-quarter back view", "text": "three-quarter back view, subject turned away about 135 degrees, back and one side visible, face mostly hidden"},
+  {"name": "Three-quarter back left", "text": "three-quarter back view, subject turned away toward the back left of the frame, face mostly hidden"},
+  {"name": "Three-quarter back right", "text": "three-quarter back view, subject turned away toward the back right of the frame, face mostly hidden"},
+  {"name": "Back view", "text": "back view, seen from directly behind, subject facing away from the camera"}
+]
