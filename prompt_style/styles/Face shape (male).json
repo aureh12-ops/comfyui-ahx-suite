@@ -1,0 +1,19 @@
+[
+  {"name": "Very round face", "text": "the man has a very round face, wide full cheeks and almost no visible jawline"},
+  {"name": "Very long face", "text": "the man has a very long narrow face"},
+  {"name": "Wide square face", "text": "the man has a wide square face with a massive angular jaw"},
+  {"name": "Sharp V face", "text": "the man has a V-shaped face tapering to a very pointed chin"},
+  {"name": "Wide cheekbones", "text": "the man has extremely wide, high, jutting cheekbones"},
+  {"name": "Hollow cheeks", "text": "the man has deeply hollow cheeks"},
+  {"name": "Chubby cheeks", "text": "the man has big chubby cheeks"},
+  {"name": "Large forehead", "text": "the man has a very high, broad forehead"},
+  {"name": "Low forehead", "text": "the man has a short low forehead"},
+  {"name": "Heavy brow ridge", "text": "the man has a heavy jutting brow ridge"},
+  {"name": "Strong chin", "text": "the man has a large protruding chin"},
+  {"name": "Receding chin", "text": "the man has a small receding chin"},
+  {"name": "Cleft chin", "text": "the man has a deeply cleft chin"},
+  {"name": "Double chin", "text": "the man has a soft double chin"},
+  {"name": "Large ears", "text": "the man has large ears that stick out"},
+  {"name": "Small ears", "text": "the man has small ears lying flat"},
+  {"name": "Mixed face shape", "text": "the man's face is {round|oval|square|long|heart-shaped|diamond-shaped}, with a {pointed|broad|receding|protruding} chin, {flat|high prominent} cheekbones and a {low|average|very high} forehead"}
+]

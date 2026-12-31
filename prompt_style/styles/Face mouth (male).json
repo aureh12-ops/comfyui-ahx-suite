@@ -1,0 +1,17 @@
+[
+  {"name": "Very full lips", "text": "the man has very full, thick plump lips"},
+  {"name": "Thin lips", "text": "the man has very thin, almost invisible lips"},
+  {"name": "Wide mouth", "text": "the man has a very wide mouth stretching across the face"},
+  {"name": "Small mouth", "text": "the man has a small narrow mouth"},
+  {"name": "Heavy lower lip", "text": "the man has a lower lip much fuller than the upper lip"},
+  {"name": "Heavy upper lip", "text": "the man has an upper lip fuller than the lower lip"},
+  {"name": "Bow-shaped lips", "text": "the man has bow-shaped lips with two high sharp peaks"},
+  {"name": "Flat upper lip", "text": "the man has a flat straight upper lip without peaks"},
+  {"name": "Downturned mouth", "text": "the man has mouth corners that turn strongly down"},
+  {"name": "Upturned mouth", "text": "the man has mouth corners that curl upward"},
+  {"name": "Pouting lips", "text": "the man has protruding pouty lips"},
+  {"name": "Uneven mouth", "text": "the man has a lopsided mouth, one corner higher than the other"},
+  {"name": "Big teeth", "text": "the man has large prominent front teeth showing between parted lips"},
+  {"name": "Overbite", "text": "the man has a visible overbite"},
+  {"name": "Mixed mouth", "text": "the man's mouth is {small|medium-sized|wide}, with {thin|medium|very full} lips and corners {turned down|level|turned up}"}
+]

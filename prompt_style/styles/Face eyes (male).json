@@ -1,0 +1,19 @@
+[
+  {"name": "Very large eyes", "text": "the man has very large, wide open eyes that dominate the face"},
+  {"name": "Small eyes", "text": "the man has noticeably small, narrow eyes"},
+  {"name": "Big round eyes", "text": "the man has big perfectly round eyes with large visible irises"},
+  {"name": "Narrow almond eyes", "text": "the man has long, narrow almond-shaped eyes"},
+  {"name": "Large almond eyes", "text": "the man has large almond-shaped eyes"},
+  {"name": "Small round eyes", "text": "the man has small round beady eyes"},
+  {"name": "Upturned eyes", "text": "the man has strongly upturned eyes, outer corners far higher than the inner ones"},
+  {"name": "Downturned eyes", "text": "the man has strongly downturned eyes, outer corners drooping low"},
+  {"name": "Wide-set eyes", "text": "the man has very wide-set eyes, far apart"},
+  {"name": "Close-set eyes", "text": "the man has close-set eyes, very near the bridge of the nose"},
+  {"name": "Deep-set eyes", "text": "the man has very deep-set eyes, sunken under a jutting brow bone"},
+  {"name": "Protruding eyes", "text": "the man has large prominent protruding eyes"},
+  {"name": "Hooded eyes", "text": "the man has heavily hooded eyes, the lids covering much of the iris"},
+  {"name": "Monolid eyes", "text": "the man has monolid eyes, smooth lids without any crease"},
+  {"name": "Heavy lidded", "text": "the man has thick heavy eyelids and half-closed looking eyes"},
+  {"name": "Uneven eyes", "text": "the man has visibly uneven eyes, one larger and higher than the other"},
+  {"name": "Mixed eyes", "text": "the man's eyes are {very large|medium-sized|small}, {round|almond-shaped|narrow|hooded}, {wide-set|close-set|evenly spaced} and {blue|green|gray|hazel|brown|dark brown}"}
+]

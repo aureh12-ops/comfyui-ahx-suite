@@ -1,0 +1,19 @@
+[
+  {"name": "Very round face", "text": "the woman has a very round face, wide full cheeks and almost no visible jawline"},
+  {"name": "Very long face", "text": "the woman has a very long narrow face"},
+  {"name": "Wide square face", "text": "the woman has a wide square face with a massive angular jaw"},
+  {"name": "Sharp V face", "text": "the woman has a V-shaped face tapering to a very pointed chin"},
+  {"name": "Wide cheekbones", "text": "the woman has extremely wide, high, jutting cheekbones"},
+  {"name": "Hollow cheeks", "text": "the woman has deeply hollow cheeks"},
+  {"name": "Chubby cheeks", "text": "the woman has big chubby cheeks"},
+  {"name": "Large forehead", "text": "the woman has a very high, broad forehead"},
+  {"name": "Low forehead", "text": "the woman has a short low forehead"},
+  {"name": "Heavy brow ridge", "text": "the woman has a heavy jutting brow ridge"},
+  {"name": "Strong chin", "text": "the woman has a large protruding chin"},
+  {"name": "Receding chin", "text": "the woman has a small receding chin"},
+  {"name": "Cleft chin", "text": "the woman has a deeply cleft chin"},
+  {"name": "Double chin", "text": "the woman has a soft double chin"},
+  {"name": "Large ears", "text": "the woman has large ears that stick out"},
+  {"name": "Small ears", "text": "the woman has small ears lying flat"},
+  {"name": "Mixed face shape", "text": "the woman's face is {round|oval|square|long|heart-shaped|diamond-shaped}, with a {pointed|broad|receding|protruding} chin, {flat|high prominent} cheekbones and a {low|average|very high} forehead"}
+]

@@ -1,0 +1,17 @@
+[
+  {"name": "Very full lips", "text": "the woman has very full, thick plump lips"},
+  {"name": "Thin lips", "text": "the woman has very thin, almost invisible lips"},
+  {"name": "Wide mouth", "text": "the woman has a very wide mouth stretching across the face"},
+  {"name": "Small mouth", "text": "the woman has a small narrow mouth"},
+  {"name": "Heavy lower lip", "text": "the woman has a lower lip much fuller than the upper lip"},
+  {"name": "Heavy upper lip", "text": "the woman has an upper lip fuller than the lower lip"},
+  {"name": "Bow-shaped lips", "text": "the woman has bow-shaped lips with two high sharp peaks"},
+  {"name": "Flat upper lip", "text": "the woman has a flat straight upper lip without peaks"},
+  {"name": "Downturned mouth", "text": "the woman has mouth corners that turn strongly down"},
+  {"name": "Upturned mouth", "text": "the woman has mouth corners that curl upward"},
+  {"name": "Pouting lips", "text": "the woman has protruding pouty lips"},
+  {"name": "Uneven mouth", "text": "the woman has a lopsided mouth, one corner higher than the other"},
+  {"name": "Big teeth", "text": "the woman has large prominent front teeth showing between parted lips"},
+  {"name": "Overbite", "text": "the woman has a visible overbite"},
+  {"name": "Mixed mouth", "text": "the woman's mouth is {small|medium-sized|wide}, with {thin|medium|very full} lips and corners {turned down|level|turned up}"}
+]

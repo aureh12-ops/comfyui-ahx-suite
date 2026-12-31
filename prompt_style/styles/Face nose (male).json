@@ -1,0 +1,19 @@
+[
+  {"name": "Tiny nose", "text": "the man has a tiny, very short nose"},
+  {"name": "Small button nose", "text": "the man has a small round button nose"},
+  {"name": "Large nose", "text": "the man has a large prominent nose that dominates the face"},
+  {"name": "Long nose", "text": "the man has a very long nose with a low hanging tip"},
+  {"name": "Short nose", "text": "the man has a short nose with a wide gap above the upper lip"},
+  {"name": "Wide nose", "text": "the man has a very wide nose with broad flaring nostrils"},
+  {"name": "Narrow nose", "text": "the man has a very thin narrow nose with pinched nostrils"},
+  {"name": "Hooked nose", "text": "the man has a strongly hooked nose with a downward curving tip"},
+  {"name": "Aquiline nose", "text": "the man has a high arched aquiline nose bridge, striking in profile"},
+  {"name": "Bumped nose", "text": "the man has a large bump on the bridge of the nose"},
+  {"name": "Upturned nose", "text": "the man has a sharply upturned nose with visible nostrils"},
+  {"name": "Flat nose", "text": "the man has a flat, low-bridged nose"},
+  {"name": "Straight nose", "text": "the man has a perfectly straight nose with a high bridge"},
+  {"name": "Bulbous nose", "text": "the man has a big rounded bulbous nose tip"},
+  {"name": "Pointed nose", "text": "the man has a sharply pointed nose tip"},
+  {"name": "Crooked nose", "text": "the man has a clearly crooked nose bent to one side"},
+  {"name": "Mixed nose", "text": "the man's nose is {small|medium-sized|large}, {narrow|wide}, with a {straight|arched|bumped|scooped} bridge and a {pointed|rounded|bulbous|upturned|drooping} tip"}
+]
