@@ -133,6 +133,26 @@ try {
   await rows.nth(2).locator("button[title='Move up']").click();
   assert.deepEqual((await value()).map((r) => r.style ?? r.type), ["Neon", "(cycle)", "(prompt)"]);
 
+  // Dragging a row by its grip: a line shows where it lands, and it moves on release.
+  const drag = async (from, to) => {
+    const grip = await rows.nth(from).locator(".ahx-stack-grip").boundingBox();
+    const target = await rows.nth(to).boundingBox();
+    await page.mouse.move(grip.x + grip.width / 2, grip.y + grip.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(grip.x + 5, to > from ? target.y + target.height - 2 : target.y + 2, { steps: 5 });
+  };
+  const order = async () => (await value()).map((r) => r.style ?? r.type);
+  await drag(0, 2);
+  assert.deepEqual(await order(), ["Neon", "(cycle)", "(prompt)"]);
+  assert.equal(await page.locator(".ahx-stack-row.ahx-stack-prompt.ahx-stack-after").count(), 1);
+  if (process.argv[2]) await page.locator("#host").screenshot({ path: process.argv[2].replace(/\.png$/, "-drag.png") });
+  await page.mouse.up();
+  assert.deepEqual(await order(), ["(cycle)", "(prompt)", "Neon"]);
+  assert.equal(await page.locator(".ahx-stack-dragged, .ahx-stack-before, .ahx-stack-after").count(), 0);
+  await drag(2, 0);
+  await page.mouse.up();
+  assert.deepEqual(await order(), ["Neon", "(cycle)", "(prompt)"]);
+
   // Pinned at the bottom, your prompt stays last: new styles go above it, and nothing moves past it.
   const pin = page.locator(".ahx-stack-prompt select");
   assert.deepEqual(await pin.locator("option").allTextContents(), ["free position", "always at top", "always at bottom"]);
@@ -143,6 +163,7 @@ try {
   assert.deepEqual((await value())[3], { type: "(prompt)", pin: "bottom" });
   assert.equal(await rows.nth(2).locator("button[title='Move down']").isDisabled(), true);
   assert.equal(await rows.nth(3).locator("button[title='Move up']").isDisabled(), true);
+  assert.equal(await rows.nth(3).locator(".ahx-stack-grip").isDisabled(), true);
   await page.locator(".ahx-stack-prompt select").selectOption("");
   await rows.nth(2).locator("button[title=Remove]").click();
   await page.evaluate(() => window.widget.value = [{ type: "Lighting", style: "Neon" }, { type: "Lighting", style: "(cycle)" }, { type: "(prompt)" }]);

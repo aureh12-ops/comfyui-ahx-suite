@@ -26,13 +26,13 @@ export function changeType(library, row, type) {
   return { type, style: row.style === RANDOM || row.style === CYCLE ? row.style : firstStyle(library, type) };
 }
 
-/** The rows with row i moved up (-1) or down (+1); the same rows when it can't move. */
+/** The rows with row i moved up (delta < 0) or down (delta > 0); the same rows when nothing moves. */
 export function moveRow(rows, i, delta) {
   const j = i + delta;
-  if (j < 0 || j >= rows.length || rows[i].pin || rows[j].pin) return rows;
-  const moved = [...rows];
-  [moved[i], moved[j]] = [moved[j], moved[i]];
-  return moved;
+  if (j < 0 || j >= rows.length) return rows;
+  const others = rows.filter((_, k) => k !== i);
+  const moved = placePrompt([...others.slice(0, j), rows[i], ...others.slice(j)]);
+  return moved.every((r, k) => r === rows[k]) ? rows : moved;
 }
 
 /** The rows with a pinned prompt back at the top or bottom, the others in their order. */

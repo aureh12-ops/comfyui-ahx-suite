@@ -34,6 +34,16 @@ test("moveRow swaps neighbours and stops at the ends", () => {
   assert.deepEqual(rows, ["a", "b", "c"]);
 });
 
+test("moveRow moves a dragged row several places", () => {
+  const rows = ["a", "b", "c", "d"];
+  assert.deepEqual(moveRow(rows, 0, 2), ["b", "c", "a", "d"]);
+  assert.deepEqual(moveRow(rows, 3, -3), ["d", "a", "b", "c"]);
+  assert.equal(moveRow(rows, 1, 0), rows);
+  // Dropped past a pinned prompt, it lands next to it.
+  const prompt = { type: PROMPT, pin: "top" };
+  assert.deepEqual(moveRow([prompt, "a", "b"], 2, -2), [prompt, "b", "a"]);
+});
+
 test("a pinned prompt goes back to the top or bottom and nothing moves past it", () => {
   const a = { type: "Era", style: "1900" }, b = { type: "Lighting", style: "Soft" };
   assert.deepEqual(placePrompt([a, { type: PROMPT, pin: "top" }, b]), [{ type: PROMPT, pin: "top" }, a, b]);
