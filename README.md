@@ -15,7 +15,7 @@ A suite of ComfyUI custom nodes. They all live in the **ahx** menu category.
   - The switch next to a row's **×** turns it off without losing it: the row stays in the stack, dimmed, and its text is left out of the prompt until you switch it back on.
   - The style list also offers `(random)`, a random style of that type at each seed, and `(cycle)`, every style of that type in turn, one per run. The row shows which one the next run uses. Each row is random or cycles on its own.
   - **your prompt** is a row too: drag it by its ⠿ grip or use ▲ ▼, like the others, to put styles before or after it, or set its list to **always at top** or **always at bottom** to keep it there while you add and move styles. **×** removes a row.
-  - Blocks are joined with a comma, or a space when the first one already ends with punctuation.
+  - Each block (your prompt or a style) goes on its own line and ends with a period, unless it already ends with punctuation.
 - **Last run**: the box at the bottom shows the style text of the last run, one line per style.
 - **Outputs**: `prompt` (the styled prompt) and `style` (every `Type / Style` used, for example in a file name).
 

@@ -35,12 +35,10 @@ def load_library(*folders):
     return dict(sorted(library.items(), key=lambda item: item[0].lower()))
 
 
-def join(first, second):
-    """Join two prompt blocks with a comma, or a space when the first already ends with punctuation."""
-    first, second = first.strip(), second.strip()
-    if not first or not second:
-        return first or second
-    return first + (" " if first[-1] in ".,;:!?" else ", ") + second
+def join(blocks):
+    """One prompt block per line, each ending with a period unless it already ends with punctuation."""
+    blocks = [block.strip() for block in blocks]
+    return "\n".join(block if block[-1] in ".,;:!?" else block + "." for block in blocks if block)
 
 
 def pick(library, row, rng):
@@ -67,15 +65,15 @@ def apply_styles(library, prompt, rows, seed):
         rows = [{"type": PROMPT}, *rows]
     # One generator for every random pick and {a|b} choice, so they don't repeat in lockstep.
     rng = random.Random(seed)
-    styled, labels, texts = "", [], []
+    blocks, labels, texts = [], [], []
     for row in rows:
         if row.get("off"):
             continue
         if row["type"] == PROMPT:
-            styled = join(styled, prompt)
+            blocks.append(prompt)
             continue
         label, text = pick(library, row, rng)
-        styled = join(styled, text)
+        blocks.append(text)
         labels.append(label)
         texts.append(text)
-    return styled, labels, texts
+    return join(blocks), labels, texts

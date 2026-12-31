@@ -53,7 +53,7 @@ def test_execute(user_dir):
     library = load_library(node.BUILTIN_STYLES)
     light, angle = library["Lighting"]["Golden hour"], library["View angle"]["Low angle"]
     out = node.PromptStyle.execute("a cat", 0, rows)
-    assert out.args == (f"{light}, a cat, {angle}", "Lighting / Golden hour, View angle / Low angle")
+    assert out.args == (f"{light}.\na cat.\n{angle}.", "Lighting / Golden hour, View angle / Low angle")
     # The node shows the style texts, one per line.
     assert out.kwargs["ui"].args == (f"{light}\n{angle}",)
 

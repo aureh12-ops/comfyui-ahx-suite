@@ -22,49 +22,48 @@ def row(kind, style, index=None):
 def test_rows_are_joined_top_to_bottom_around_the_prompt():
     rows = [row("Look", "Film"), YOUR_PROMPT, row("Place", "Beach")]
     assert apply_styles(LIBRARY, "a cat", rows, 0) == (
-        "film photo, a cat, on a beach", ["Look / Film", "Place / Beach"], ["film photo", "on a beach"])
+        "film photo.\na cat.\non a beach.", ["Look / Film", "Place / Beach"], ["film photo", "on a beach"])
     assert apply_styles(LIBRARY, "a cat", [YOUR_PROMPT, row("Look", "Ink"), row("Look", "Film")], 0)[0] == (
-        "a cat, ink drawing, film photo")
+        "a cat.\nink drawing.\nfilm photo.")
 
 
 def test_rows_switched_off_are_skipped():
     rows = [row("Look", "Film") | {"off": True}, YOUR_PROMPT, row("Place", "Beach")]
-    assert apply_styles(LIBRARY, "a cat", rows, 0) == ("a cat, on a beach", ["Place / Beach"], ["on a beach"])
+    assert apply_styles(LIBRARY, "a cat", rows, 0) == ("a cat.\non a beach.", ["Place / Beach"], ["on a beach"])
     # Even a row whose style left the library: it is off, so nothing fails.
-    assert apply_styles(LIBRARY, "a cat", [row("Gone", "x") | {"off": True}], 0)[0] == "a cat"
+    assert apply_styles(LIBRARY, "a cat", [row("Gone", "x") | {"off": True}], 0)[0] == "a cat."
 
 
 def test_without_a_prompt_row_the_prompt_comes_first():
-    assert apply_styles(LIBRARY, "a cat", [row("Look", "Film")], 0)[0] == "a cat, film photo"
+    assert apply_styles(LIBRARY, "a cat", [row("Look", "Film")], 0)[0] == "a cat.\nfilm photo."
 
 
 def test_empty_prompt_or_no_styles():
-    assert apply_styles(LIBRARY, "", [YOUR_PROMPT, row("Look", "Film")], 0)[0] == "film photo"
-    assert apply_styles(LIBRARY, "a cat", [YOUR_PROMPT], 0) == ("a cat", [], [])
+    assert apply_styles(LIBRARY, "", [YOUR_PROMPT, row("Look", "Film")], 0)[0] == "film photo."
+    assert apply_styles(LIBRARY, "a cat", [YOUR_PROMPT], 0) == ("a cat.", [], [])
 
 
-@pytest.mark.parametrize("first, second, expected", [
-    ("a cat", "film photo", "a cat, film photo"),
-    ("A cat sleeps.", "Film photo.", "A cat sleeps. Film photo."),
-    ("a cat, ", "film photo", "a cat, film photo"),
-    ("  a cat\n", "film photo", "a cat, film photo"),
-    ("", "film photo", "film photo"),
-    ("a cat", "  ", "a cat"),
+@pytest.mark.parametrize("blocks, expected", [
+    (["a cat", "film photo"], "a cat.\nfilm photo."),
+    (["A cat sleeps!", "Film photo."], "A cat sleeps!\nFilm photo."),
+    (["  a cat\n", "film photo "], "a cat.\nfilm photo."),
+    (["", "film photo", "  "], "film photo."),
+    ([], ""),
 ])
-def test_join(first, second, expected):
-    assert join(first, second) == expected
+def test_join(blocks, expected):
+    assert join(blocks) == expected
 
 
 def test_choices_follow_the_seed():
     rows = [row("Place", "Forest")]
     assert {apply_styles(LIBRARY, "", rows, seed)[0] for seed in range(50)} == {
-        "in a pine forest", "in a birch forest", "in a fir forest"}
+        "in a pine forest.", "in a birch forest.", "in a fir forest."}
     assert apply_styles(LIBRARY, "", rows, 7) == apply_styles(LIBRARY, "", rows, 7)
 
 
 def test_choices_ignore_spaces_around_options():
     library = {"G": {"S": "{ red | blue }"}}
-    assert {apply_styles(library, "", [row("G", "S")], seed)[0] for seed in range(20)} == {"red", "blue"}
+    assert {apply_styles(library, "", [row("G", "S")], seed)[0] for seed in range(20)} == {"red.", "blue."}
 
 
 def test_random_is_reproducible_and_stays_in_its_type():
@@ -85,7 +84,7 @@ def test_random_style_still_varies_its_choices():
     for seed in range(200):
         text, labels, _ = apply_styles(library, "", [row("G", RANDOM)], seed)
         seen.setdefault(labels[0], set()).add(text)
-    assert seen == {"G / A": {"1", "2", "3"}, "G / B": {"1", "2", "3"}}
+    assert seen == {"G / A": {"1.", "2.", "3."}, "G / B": {"1.", "2.", "3."}}
 
 
 def test_cycle_walks_its_type_in_order_and_wraps():
