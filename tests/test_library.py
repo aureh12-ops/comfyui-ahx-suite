@@ -122,6 +122,21 @@ def test_load_library_reads_types_in_name_order(tmp_path):
     assert library["A"] == {"A1": "a1"}
 
 
+def test_a_later_folder_replaces_whole_types(tmp_path):
+    builtin, user = tmp_path / "builtin", tmp_path / "user"
+    builtin.mkdir()
+    write(builtin, "Look.json", json.dumps([{"name": "Film", "text": "built-in"}, {"name": "Ink", "text": "ink"}]))
+    write(builtin, "Place.json", json.dumps([{"name": "Beach", "text": "beach"}]))
+    assert list(load_library(builtin, user)) == ["Look", "Place"]  # no user folder
+    user.mkdir()
+    write(user, "Look.json", json.dumps([{"name": "Film", "text": "mine"}]))
+    write(user, "Mine.json", json.dumps([{"name": "M", "text": "m"}]))
+    write(user, "Place.json", "broken")  # falls back to the built-in file
+    library = load_library(builtin, user)
+    assert list(library) == ["Look", "Mine", "Place"]
+    assert library["Look"] == {"Film": "mine"} and library["Place"] == {"Beach": "beach"}
+
+
 def test_broken_files_are_skipped_with_a_warning(tmp_path, caplog):
     write(tmp_path, "Typo.json", '[{"name": "x", "text": "y"},]')
     write(tmp_path, "Missing.json", '[{"name": "x"}]')

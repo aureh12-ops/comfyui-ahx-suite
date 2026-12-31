@@ -17,20 +17,21 @@ def schema_library():
     return inputs()["styles"].kwargs["extra_dict"]["library"]
 
 
-def add_style_file(name, entries):
-    with open(os.path.join(node.styles_folder(), name), "w", encoding="utf-8") as f:
-        json.dump(entries, f)
+def add_style_file(user_dir, name, entries):
+    folder = user_dir / "default" / "ahx-styles"
+    folder.mkdir(parents=True)
+    (folder / name).write_text(json.dumps(entries), encoding="utf-8")
 
 
-def test_first_use_copies_the_builtin_styles(user_dir):
-    folder = node.styles_folder()
-    assert folder == str(user_dir / "default" / "ahx-styles")
-    assert sorted(os.listdir(folder)) == sorted(os.listdir(node.BUILTIN_STYLES))
+def test_user_file_replaces_only_its_type(user_dir):
+    add_style_file(user_dir, "Lighting.json", [{"name": "Mine", "text": "my light"}])
+    assert node.user_library() == load_library(node.BUILTIN_STYLES) | {"Lighting": {"Mine": "my light"}}
 
 
-def test_user_edits_are_kept(user_dir):
-    add_style_file("Lighting.json", [{"name": "Mine", "text": "my light"}])
-    assert load_library(node.styles_folder())["Lighting"] == {"Mine": "my light"}
+def test_nothing_is_written_to_the_user_folder(user_dir):
+    schema_library()
+    node.PromptStyle.execute("a cat", 0, [{"type": "Lighting", "style": "Golden hour"}])
+    assert not os.listdir(user_dir)
 
 
 def test_schema(user_dir):
@@ -43,7 +44,7 @@ def test_schema(user_dir):
 
 
 def test_new_style_files_show_up_without_restart(user_dir):
-    add_style_file("My styles.json", [{"name": "Test", "text": "my style"}])
+    add_style_file(user_dir, "My styles.json", [{"name": "Test", "text": "my style"}])
     assert schema_library()["My styles"] == [("Test", "my style")]
 
 

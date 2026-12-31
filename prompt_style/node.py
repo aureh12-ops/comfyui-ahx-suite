@@ -1,6 +1,4 @@
-import logging
 import os
-import shutil
 
 import folder_paths
 from comfy_api.latest import io, ui
@@ -13,13 +11,9 @@ SEED_MAX = 0xFFFFFFFFFFFFFFFF
 StyleStack = io.Custom("AHX_STYLE_STACK")
 
 
-def styles_folder():
-    """The user's style library, outside the pack so updates never overwrite edits."""
-    folder = os.path.join(folder_paths.get_user_directory(), "default", "ahx-styles")
-    if not os.path.isdir(folder):
-        shutil.copytree(BUILTIN_STYLES, folder)
-        logging.info(f"Prompt Style (ahx): copied the built-in styles to {folder}")
-    return folder
+def user_library():
+    """The built-in styles, where a <type>.json in the user's ahx-styles folder replaces the built-in one."""
+    return load_library(BUILTIN_STYLES, os.path.join(folder_paths.get_user_directory(), "default", "ahx-styles"))
 
 
 class PromptStyle(io.ComfyNode):
@@ -38,7 +32,7 @@ class PromptStyle(io.ComfyNode):
                 # Read on every schema request, so edited style files show up after refreshing node definitions.
                 # [name, text] pairs keep the file order in JS, where number-like keys would be sorted first.
                 StyleStack.Input("styles", tooltip="The styles, in order, around your prompt.", extra_dict={
-                    "library": {kind: list(styles.items()) for kind, styles in load_library(styles_folder()).items()},
+                    "library": {kind: list(styles.items()) for kind, styles in user_library().items()},
                 }),
             ],
             outputs=[
@@ -49,5 +43,5 @@ class PromptStyle(io.ComfyNode):
 
     @classmethod
     def execute(cls, prompt, seed, styles) -> io.NodeOutput:
-        styled, labels, texts = apply_styles(load_library(styles_folder()), prompt, styles, seed)
+        styled, labels, texts = apply_styles(user_library(), prompt, styles, seed)
         return io.NodeOutput(styled, ", ".join(labels), ui=ui.PreviewText("\n".join(texts)))

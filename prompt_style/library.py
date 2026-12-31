@@ -14,16 +14,17 @@ CYCLE = "(cycle)"
 CHOICES = re.compile(r"\{([^{}]*)\}")
 
 
-def load_library(folder):
-    """Return {type: {style name: text}} from folder/<type>.json."""
+def load_library(*folders):
+    """Return {type: {style name: text}} from <type>.json files; a file in a later folder replaces the same type."""
     library = {}
-    for file in sorted(os.listdir(folder), key=str.lower):
+    for path in [os.path.join(folder, file) for folder in folders if os.path.isdir(folder) for file in os.listdir(folder)]:
+        file = os.path.basename(path)
         kind, ext = os.path.splitext(file)
         if ext.lower() != ".json":
             continue
         try:
             # utf-8-sig: Notepad may save a BOM.
-            with open(os.path.join(folder, file), encoding="utf-8-sig") as f:
+            with open(path, encoding="utf-8-sig") as f:
                 styles = {s["name"]: s["text"] for s in json.load(f)}
         except (OSError, ValueError, KeyError, TypeError) as e:
             # A typo in one hand-edited file should not take the whole node down.
@@ -31,7 +32,7 @@ def load_library(folder):
             continue
         if styles:
             library[kind] = styles
-    return library
+    return dict(sorted(library.items(), key=lambda item: item[0].lower()))
 
 
 def join(first, second):

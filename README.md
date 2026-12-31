@@ -29,7 +29,10 @@ A suite of ComfyUI custom nodes. They all live in the **ahx** menu category.
 
 #### Your style library
 
-On first use, the built-in styles are copied to `ComfyUI/user/default/ahx-styles/`. That folder is your library: edit it freely, and updating this pack never overwrites it.
+The built-in styles are read from this pack's `prompt_style/styles/` folder. To change a type or add your own, put a `.json` file in `ComfyUI/user/default/ahx-styles/` (create the folder if needed). The pack only reads that folder: it never writes to it, and updates never touch it.
+
+- A file with the same name as a built-in one (e.g. `Lighting.json`) replaces that whole type. Copy the built-in file first if you want to keep its styles.
+- Every type without a file of yours uses the built-in one, updates included.
 
 - Each `.json` file is one type, named after the file. A file is a list of styles:
 
@@ -39,10 +42,10 @@ On first use, the built-in styles are copied to `ComfyUI/user/default/ahx-styles
     {"name": "Neon", "text": "neon lighting, {magenta|cyan|purple} glow"}
   ]
   ```
-- Add a style, change a text, or add a whole new file for a new type.
+- A file with a new name adds a new type.
 - After a change, press **R** in ComfyUI (refresh node definitions). No restart needed.
-- A file with a mistake is skipped, with a warning in the ComfyUI console naming it.
-- To get the built-in styles back, or the new types of an update, rename or delete the folder; it is copied again on next use.
+- A file with a mistake is skipped, with a warning in the ComfyUI console naming it; the built-in type is used instead, if there is one.
+- To get a built-in type back, delete or rename your file.
 
 ## Example workflow
 
