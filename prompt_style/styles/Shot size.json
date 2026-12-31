@@ -20,11 +20,6 @@
   {"name": "Lower body", "text": "lower-body shot framed from the waist down, legs and feet in view, face out of frame"},
   {"name": "Object fills frame", "text": "single object filling the whole frame edge to edge, no background visible"},
   {"name": "Fragment crop", "text": "fragment crop, subject cut off by the frame edges, only a partial glimpse visible"},
-  {"name": "Tight two-shot", "text": "tight two-shot, two faces close together filling the frame side by side"},
-  {"name": "Two-shot", "text": "two-shot, two people sharing the frame side by side, both framed from the waist up"},
-  {"name": "Three-shot", "text": "three-shot, three people sharing the frame, evenly spaced and all clearly visible"},
-  {"name": "Group shot", "text": "group shot, a small group framed together, everyone visible from head to toe"},
-  {"name": "Crowd shot", "text": "crowd shot, dense mass of people filling the frame, no single face dominating"},
   {"name": "Split screen", "text": "split-screen frame, two separate views side by side divided by a clean straight line"},
   {"name": "Centered symmetry", "text": "centered symmetrical composition, perfectly balanced frame"},
   {"name": "Rule of thirds", "text": "rule of thirds composition, subject off-center, open negative space"}

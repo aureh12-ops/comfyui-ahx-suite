@@ -27,7 +27,6 @@
   {"name": "High-angle selfie", "text": "selfie taken from slightly above at arm's length, looking up into the camera"},
   {"name": "Low-angle selfie", "text": "selfie taken from slightly below at arm's length, looking down into the camera"},
   {"name": "Mirror selfie", "text": "mirror selfie, phone held in hand, seen in the reflection"},
-  {"name": "Group selfie", "text": "group selfie at arm's length, faces close together"},
   {"name": "Selfie stick", "text": "selfie taken from a selfie stick, slightly high and further away"},
   {"name": "Helmet cam", "text": "helmet-mounted action camera view, wide first-person angle"},
   {"name": "Pet's eye level", "text": "seen from a pet's eye level just above the floor, everything looming overhead"},
