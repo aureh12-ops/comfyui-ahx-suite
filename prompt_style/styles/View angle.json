@@ -48,8 +48,6 @@
   {"name": "Bottom of a well", "text": "from the bottom of a deep well, looking straight up a round shaft"},
   {"name": "Inside the fridge", "text": "view from inside an open fridge, shelf edges in the foreground, looking out"},
   {"name": "Security camera", "text": "security camera view from a high corner, wide angle looking down"},
-  {"name": "Underwater looking up", "text": "underwater view looking up at the rippling surface"},
-  {"name": "Half underwater", "text": "split view at the waterline, half above and half below the surface"},
   {"name": "Dutch angle", "text": "dutch angle, tilted camera, dynamic diagonal composition"},
   {"name": "Extreme canted", "text": "extreme canted angle, frame tilted steeply to nearly forty-five degrees, disorienting"},
   {"name": "Upside-down", "text": "upside-down view, camera flipped, scene inverted top to bottom"},
