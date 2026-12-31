@@ -135,7 +135,7 @@ def test_broken_files_are_skipped_with_a_warning(tmp_path, caplog):
 def test_builtin_library():
     assert list(load_library(BUILTIN)) == [
         "3D render", "Accessories (female)", "Accessories (male)", "Cartoon & Anime", "Cinematic", "Color tone", "Composition", "Drawing & Painting", "Era",
-        "Face (female)", "Face (male)", "Face expression (female)", "Face expression (male)", "Face eyes (female)", "Face eyes (male)", "Face mouth (female)", "Face mouth (male)", "Face nose (female)", "Face nose (male)", "Face shape (female)", "Face shape (male)", "Hair color (female)", "Hair color (male)", "Hair style (female)", "Hair style (male)", "Lens & focus", "Lighting", "Location", "Makeup (female)", "Medium", "Mood", "Photo", "Season", "Shot size", "Skin (female)", "Skin (male)", "Tan lines (female)", "Tan lines (male)", "Time of day",
+        "Face (female)", "Face (male)", "Face expression (female)", "Face expression (male)", "Face eyes (female)", "Face eyes (male)", "Face mouth (female)", "Face mouth (male)", "Face nose (female)", "Face nose (male)", "Face shape (female)", "Face shape (male)", "Hair color (female)", "Hair color (male)", "Hair style (female)", "Hair style (male)", "Lens & focus", "Lighting", "Location", "Makeup (female)", "Medium", "Mood", "Photo", "Season", "Shot size", "Skin (female)", "Skin (male)", "Time of day",
         "View angle", "View direction", "Weather",
     ]
     for file in os.listdir(BUILTIN):

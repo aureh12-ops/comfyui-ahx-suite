@@ -10,7 +10,6 @@
   {"name": "Genga sketch", "text": "anime key animation drawing, rough pencil lines, red and blue shadow marks, peg-hole paper"},
   {"name": "Shonen action", "text": "shonen action anime, bold thick lines, high-contrast hard shadows, speed lines, saturated punchy colors"},
   {"name": "Shojo sparkle", "text": "shojo anime style, delicate thin lines, large sparkling eyes, soft pink tones, sparkle effects"},
-  {"name": "Magical girl", "text": "magical girl anime, pastel palette, glowing sparkle effects, soft bloom, delicate clean lines"},
   {"name": "Mecha", "text": "mecha anime style, precise technical line work, hard-edged metallic cel shading, glow effects, dramatic framing"},
   {"name": "Isekai fantasy", "text": "isekai fantasy anime, bright adventure colors, clean digital cel shading, soft magical glow, crisp line art"},
   {"name": "Cyberpunk anime", "text": "cyberpunk anime style, neon cyan and magenta palette, high-contrast glow, sharp line art, deep shadows"},
@@ -63,7 +62,7 @@
   {"name": "Kawaii", "text": "kawaii style, tiny dot eyes, blush cheeks, soft rounded shapes, pastel colors"},
   {"name": "Sticker", "text": "cute sticker design, thick white outline, kawaii style, simple shading"},
   {"name": "Emoji", "text": "emoji-style cartoon, simple round shapes, flat glossy colors, plain background"},
-  {"name": "Picture book", "text": "children's picture book cartoon, soft crayon-textured color, gentle rounded shapes, lots of white space"},
+  {"name": "Picture book", "text": "picture book cartoon, soft crayon-textured color, gentle rounded shapes, lots of white space"},
   {"name": "Doodle", "text": "doodle cartoon, quick ballpoint lines, playful scribbles, notebook margin feel"},
   {"name": "Stick figure", "text": "stick figure cartoon, simple line bodies, circle heads, minimal expressions, white background"},
   {"name": "Pixel art", "text": "pixel art, 16-bit retro game style, limited palette, crisp pixels"}

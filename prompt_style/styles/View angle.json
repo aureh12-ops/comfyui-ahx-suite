@@ -24,7 +24,6 @@
   {"name": "Over the shoulder", "text": "over-the-shoulder shot, out-of-focus shoulder in the foreground"},
   {"name": "First-person POV", "text": "first-person point of view, seen through the viewer's eyes"},
   {"name": "Helmet cam", "text": "helmet-mounted action camera view, wide first-person angle"},
-  {"name": "Child's eye level", "text": "seen from a child's eye level, low vantage, everything towering overhead"},
   {"name": "Pet's eye level", "text": "seen from a pet's eye level just above the floor, everything looming overhead"},
   {"name": "Through a window", "text": "seen through a window from outside, glass reflections and frame edges around the view"},
   {"name": "Through a doorway", "text": "viewed through an open doorway, door frame edges in the foreground"},
